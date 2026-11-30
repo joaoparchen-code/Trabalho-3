@@ -1,0 +1,5 @@
+area,registros,qtd_produzida,qtd_aprovada,cent_produzido,cent_aprovado,valor_produzido,valor_aprovado,diferenca_qtd,diferenca_reais,aprovacao_qtd_pct,aprovacao_valor_pct,valor_medio_aprovado
+Quimioterapia (triagem),691,582,582,87467753,87467753,874677.53,874677.53,0,0.0,100.0,100.0,1502.88235395189
+Radioterapia (triagem),155,157,157,50699250,50699250,506992.5,506992.5,0,0.0,100.0,100.0,3229.251592356688
+Saúde mental (triagem),1949,3056,2870,3253519,3140957,32535.19,31409.57,186,1125.62,93.91361256544502,96.54029990296661,10.944101045296167
+Atenção básica (triagem),218,3539,3539,0,0,0.0,0.0,0,0.0,100.0,,0.0

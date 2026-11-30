@@ -1,0 +1,4 @@
+pa_cbocod,ocupacao,registros,qtd_produzida,qtd_aprovada,cent_produzido,cent_aprovado,valor_produzido,valor_aprovado,diferenca_qtd,diferenca_reais,aprovacao_qtd_pct,aprovacao_valor_pct,valor_medio_aprovado
+225133,Medico psiquiatra,96,432,431,432347,431100,4323.47,4311.0,1,12.47,99.76851851851852,99.7115742678913,10.002320185614849
+251510,Psicologo clinico,1849,2620,2435,2818652,2707337,28186.52,27073.37,185,1113.15,92.93893129770993,96.05077178736502,11.118427104722793
+251520,Psicologo hospitalar,4,4,4,2520,2520,25.2,25.2,0,0.0,100.0,100.0,6.3

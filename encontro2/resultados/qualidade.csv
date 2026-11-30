@@ -1,0 +1,15 @@
+verificacao,registros
+competencia_invalida_ou_ausente,0
+sexo_fora_dominio,0
+idade_erro_998,0
+idade_nao_exigida_999,747
+idade_fora_dominio,0
+cid_ausente,0
+PA_QTDPRO_negativa,0
+PA_QTDPRO_falha_conversao,0
+PA_QTDAPR_negativa,0
+PA_QTDAPR_falha_conversao,0
+PA_VALPRO_negativo,0
+PA_VALPRO_falha_conversao,0
+PA_VALAPR_negativo,0
+PA_VALAPR_falha_conversao,0

@@ -1,0 +1,6 @@
+periodo,inicio,fim,meses_presentes,meses_ausentes,cobertura,situacao,quantidade_produzida_observada,quantidade_aprovada_observada
+Último mês disponível,2026-08,2026-08,2026-08,,1/1 meses,Arquivos presentes,437816,339798
+Bimestre de calendário,2026-07,2026-08,2026-08,2026-07,1/2 meses,INCOMPLETO,437816,339798
+Trimestre de calendário,2026-07,2026-09,2026-08,"2026-07, 2026-09",1/3 meses,INCOMPLETO,437816,339798
+Janela móvel: 2 meses,2026-07,2026-08,2026-08,2026-07,1/2 meses,INCOMPLETO,437816,339798
+Janela móvel: 3 meses,2026-06,2026-08,2026-08,"2026-06, 2026-07",1/3 meses,INCOMPLETO,437816,339798

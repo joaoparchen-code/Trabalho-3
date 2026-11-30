@@ -1,0 +1,41 @@
+name: t3-siasus
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: siasus
+      MYSQL_USER: aluno
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3308}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    command: ["--local-infile=ON"]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+  python:
+    build: .
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    working_dir: /trabalho
+    volumes:
+      - .:/trabalho
+      - ../base:/trabalho/dados
+    environment:
+      DB_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      DATA_DIR: /trabalho/dados
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_USER: aluno
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      MPLBACKEND: Agg
+      MPLCONFIGDIR: /tmp/matplotlib
+      IPYTHONDIR: /tmp/ipython
+      JUPYTER_RUNTIME_DIR: /tmp/jupyter
+    profiles: ["ferramentas"]
+volumes:
+  mysql_data:
