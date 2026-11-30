@@ -5,7 +5,7 @@ import nbformat
 from nbclient import NotebookClient
 from nbconvert import HTMLExporter
 ROOT=Path(__file__).resolve().parent
-folder=ROOT/'encontro3_completo'
+folder=ROOT/'encontro3'
 path=folder/'Encontro_3_Analises_Estrategicas_SIASUS.ipynb'
 nb=nbformat.read(path,as_version=4)
 client=NotebookClient(nb,timeout=1200,kernel_name='python3',resources={'metadata':{'path':str(folder)}})
