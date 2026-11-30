@@ -70,7 +70,7 @@ Pré-requisitos: Linux com Bash, Python 3.11 ou superior para conferir/extrair o
 
 5. Abra `encontro3/Encontro_3_Analises_Estrategicas_SIASUS.ipynb` no jupyter ou sua IDE favorita e execute. os gráficos/tabelas estarão em `encontro3/resultados/`.
 
-O Compose usa o projeto **t3-siasus**, um volume próprio e a porta **3308**, evitando conflito com a instalação anterior que usava 3307. Para conectar por um cliente MySQL: host `127.0.0.1`, porta `3308`, usuário `aluno`, senha definida no `.env`, banco `siasus`. Dentro dos contêineres, o host é `mysql` e a porta é `3306`.
+O Compose usa o projeto **t3-siasus**, um volume próprio e a porta **3308**. Para conectar por um cliente MySQL: host `127.0.0.1`, porta `3308`, usuário `aluno`, senha definida no `.env`, banco `siasus`. Dentro dos contêineres, o host é `mysql` e a porta é `3306`.
 
 As senhas do `.env` inicializam o volume novo. Alterar somente esse arquivo depois da criação do banco não altera as senhas que já existem no MySQL.
 
