@@ -18,4 +18,4 @@ docker compose run --rm -T python python testes/verificar_resultados.py
 docker compose run --rm -T python python executar_notebook.py
 docker compose run --rm -T python pip freeze > relatorios/versoes-executadas.txt
 docker compose images --format json > relatorios/imagens.json
-echo 'Concluído: abra encontro3_completo/Encontro_3_Apresentacao.html.'
+echo 'Concluído: abra encontro3/Encontro_3_Apresentacao.html.'
