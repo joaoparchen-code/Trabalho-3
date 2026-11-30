@@ -8,7 +8,7 @@ O recorte considera os procedimentos registrados em estabelecimentos de **Ijuí/
 |---|---|
 | Encontro 1: banco e carga | `preparar.py`, `dbf_utils.py`, `sql/`, `configurar_view.py`: tabelas, CSVs, índices, dimensão temporal e view |
 | Encontro 2: exploração e preparação | `encontro2/segunda_entrega.ipynb` e `analise.py`: DataFrames, tipos, ausências e indicadores |
-| Encontro 3: análise visual | `encontro3_completo/Encontro_3_Analises_Estrategicas_SIASUS.ipynb`, `apoio.py` e `analises_encontro3.py` |
+| Encontro 3: análise visual | `encontro3/Encontro_3_Analises_Estrategicas_SIASUS.ipynb`, `apoio.py` e `analises_encontro3.py` |
 | Encontro 4: apresentação e reprodução | Este README, scripts de execução, resultados e notebooks |
 
 As cinco atividades do encontro 3 aparecem no notebook: escolha dos indicadores, construção dos gráficos, justificativa das representações, comparação dos resultados e interpretação. São analisados procedimentos, estabelecimentos, sexo e idade, diagnósticos, origem dos pacientes, valores financeiros e áreas críticas. Há também verificações de qualidade, concentração da produção e cobertura temporal.
