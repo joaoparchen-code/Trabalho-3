@@ -39,8 +39,8 @@ preparar.py, dbf_utils.py          DBF → CSV → MySQL e validações
 configurar_view.py                 catálogo CID e view de Ijuí
 executar_notebook.py               notebook executado e HTML
 sql/                              esquema SIASUS, catálogo CID e view
-dados/                            somente instruções e manifesto das fontes
-encontro2/                   exploração inicial com Pandas
+dados/                            link para os dados
+encontro2/                         exploração inicial com Pandas
 encontro3_completo/                análise final e apresentação
   resultados/                     tabelas agregadas e interpretações
     graficos/                     gráficos PNG e SVG
@@ -54,7 +54,7 @@ relatorios/                       relatórios gerados na execução local
 Pré-requisitos: Linux com Bash, Python 3.11 ou superior para conferir/extrair os ZIPs, Docker com Compose e acesso à internet para baixar as imagens e bibliotecas na primeira execução. Reserve vários GB livres para DBF, CSV, banco e imagens. O processamento pode levar vários minutos.
 
 1. Baixe ou clone este repositório e entre na pasta do projeto.
-2. Mantenha a pasta `base/` ao lado de `projeto/`. Os três ZIPs listados em `dados/README.md` devem estar em `../base/arquivos/` (já estão incluídos nesta organização local).
+2. extraia o conteúdo do arquivo base.zip para dentro da pasta dados.
 3. Crie o arquivo de configuração (se `.env` já existir, preserve-o):
 
    ```bash
@@ -68,7 +68,7 @@ Pré-requisitos: Linux com Bash, Python 3.11 ou superior para conferir/extrair o
    bash iniciar.sh
    ```
 
-5. Abra `encontro3_completo/Encontro_3_Apresentacao.html` no navegador. O notebook estará executado e os gráficos/tabelas estarão em `encontro3_completo/resultados/`.
+5. Abra `encontro3/Encontro_3_Analises_Estrategicas_SIASUS.ipynb` no jupyter ou sua IDE favorita e execute. os gráficos/tabelas estarão em `encontro3/resultados/`.
 
 O Compose usa o projeto **t3-siasus**, um volume próprio e a porta **3308**, evitando conflito com a instalação anterior que usava 3307. Para conectar por um cliente MySQL: host `127.0.0.1`, porta `3308`, usuário `aluno`, senha definida no `.env`, banco `siasus`. Dentro dos contêineres, o host é `mysql` e a porta é `3306`.
 
@@ -141,8 +141,7 @@ Os scripts de `testes/` verificam caracteres especiais no CSV e os totais de ref
 
 - **Dados identificados:** os hashes dos três ZIPs fixam as fontes utilizadas. Arquivos diferentes interrompem a extração. Os hashes dos DBFs e as contagens ficam no relatório da carga.
 - **Código e ordem explícitos:** `iniciar.sh` reúne extração, banco, CSV, carga, view e notebook. As células são executadas em ordem e erros interrompem o processo.
-- **Ambiente:** Docker utiliza Python 3.12 e MySQL 8.4; as dependências diretas estão fixadas em `requirements.txt`. Ao concluir, são registrados `pip freeze` e os identificadores das imagens em `relatorios/`. As tags das imagens e dependências transitivas podem mudar; portanto, isto não garante uma reprodução binária idêntica. `docs/requirements-lock-validado.txt` registra também todas as versões instaladas no teste deste pacote, e `docs/imagens-validadas.json` registra as imagens utilizadas. `docs/versoes_analise_anterior.txt` documenta o ambiente da análise entregue anteriormente.
+- **Ambiente:** Docker utiliza Python 3.12 e MySQL 8.4; as dependências diretas estão fixadas em `requirements.txt`.
 - **Resultados comparáveis:** use as contagens e valores acima, os relatórios JSON e os CSVs agregados. Metadados de execução, versões e a extensão do calendário até a data atual podem variar sem alterar os totais da produção.
 - **Qualidade:** repetições completas são sinalizadas, mas não excluídas automaticamente: a fonte não oferece uma chave individual suficiente para concluir que sejam erros. Ausências de diagnóstico e códigos especiais de idade/sexo são apresentados explicitamente.
 - **Interpretação:** os números não representam pacientes únicos, prevalência de doenças ou demanda total do município. Diferença entre apresentado e aprovado não identifica, isoladamente, sua causa administrativa. A classificação de áreas críticas usa regras exploratórias por descrição/ocupação; a identificação de UBS pelo nome pode ser incompleta. As regras e sua auditoria aparecem no notebook e nos resultados.
-- **Evidência de execução:** consulte `docs/VERIFICACAO.md`. Relatórios com prefixo `execucao_anterior_` documentam o trabalho anterior, e não uma execução nova do pacote.
