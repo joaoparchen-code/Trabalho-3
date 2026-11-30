@@ -4,22 +4,6 @@ Projeto da disciplina de Ciência de Dados: criação do banco MySQL, carga e va
 
 O recorte considera os procedimentos registrados em estabelecimentos de **Ijuí/RS**, código `431020`, inclusive os realizados para moradores de outros municípios. Uma linha do SIA/SUS é um registro de produção: **não equivale necessariamente a uma pessoa, consulta ou procedimento individual**. Por isso, o trabalho distingue contagem de registros, quantidade apresentada e quantidade aprovada.
 
-## Duas pastas de entrega
-
-Mantenha esta disposição para executar:
-
-```text
-T3_Entrega_Organizada/
-├── projeto/    scripts, notebooks, dados agregados, gráficos e documentação
-└── base/       ZIPs originais, DBC/DBF, CSVs de carga e exportação individual
-```
-
-Entre em `projeto/` para executar os comandos deste README. O Compose monta a pasta vizinha `base/` em `/trabalho/dados` dentro do contêiner. Por isso, os scripts SQL/Python continuam usando `dados/...` internamente. No computador, os arquivos grandes ficam somente em `base/`.
-
-Publique `projeto/` como repositório GitHub. A pasta `base/` é distribuída separadamente; os ZIPs originais de `base/arquivos/` bastam para reconstruir os DBFs, CSVs e o banco com os scripts. Não é necessário publicar todas as representações dos mesmos dados. `.env` é uma configuração local ignorada pelo Git; use `.env.example` em uma nova instalação.
-
-## O que foi entregue
-
 | Etapa | Arquivos e resultado |
 |---|---|
 | Encontro 1: banco e carga | `preparar.py`, `dbf_utils.py`, `sql/`, `configurar_view.py`: tabelas, CSVs, índices, dimensão temporal e view |
