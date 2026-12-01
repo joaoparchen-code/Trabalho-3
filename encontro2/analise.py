@@ -11,17 +11,39 @@ QUANTIDADES = ['PA_QTDPRO', 'PA_QTDAPR']
 VALORES = ['PA_VALPRO', 'PA_VALAPR']
 
 
+
+def abrir_conexao():
+    """Prioriza variáveis do Docker; no Jupyter, lê o .env do projeto."""
+    config = {}
+    env_file = ROOT.parent / '.env'
+    if env_file.is_file():
+        for line in env_file.read_text(encoding='utf-8').splitlines():
+            line = line.strip()
+            if not line or line.startswith('#') or '=' not in line:
+                continue
+            key, value = line.split('=', 1)
+            value = value.strip()
+            if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
+                value = value[1:-1]
+            config[key.strip()] = value
+    password = os.getenv('DB_PASSWORD') or config.get('MYSQL_PASSWORD')
+    if not password:
+        from getpass import getpass
+        password = getpass('Senha MySQL (aluno): ')
+    return connect(
+        host=os.getenv('DB_HOST', '127.0.0.1'),
+        port=int(os.getenv('DB_PORT', config.get('MYSQL_PORT', '3308'))),
+        user=os.getenv('DB_USER', 'aluno'),
+        password=password, database='siasus', charset='utf8mb4',
+        connection_timeout=15,
+    )
+
+
 def carregar_mysql():
     """Consulta somente leitura; filtra no servidor para limitar o uso de RAM."""
     try:
         # Mesmo conector e padrão de cursor apresentados nos slides.
-        with connect(
-            host=os.getenv('DB_HOST', '127.0.0.1'),
-            port=int(os.getenv('DB_PORT', '3307')),
-            user=os.getenv('DB_USER', 'aluno'),
-            password=os.environ['DB_PASSWORD'],
-            database='siasus', charset='utf8mb4'
-        ) as connection:
+        with abrir_conexao() as connection:
             with connection.cursor() as cursor:
                 cursor.execute("SELECT (SELECT COUNT(*) FROM pars) linhas, (SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='siasus' AND table_name='pars') colunas")
                 dimensoes = pd.DataFrame.from_records(
